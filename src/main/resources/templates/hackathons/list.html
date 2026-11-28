@@ -1,72 +1,75 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Catalogue des hackathons</title>
+    <title>Hackathon catalog</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/hacka.css}" rel="stylesheet">
+    <script th:src="@{/js/theme.js}"></script>
 </head>
-<body class="container py-4">
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container py-4 hk-main">
 
-<div th:replace="~{fragments/catalog :: nav}"></div>
 <div th:replace="~{participation/fragments :: flash}"></div>
 
-<h2 class="mb-3">Catalogue des hackathons</h2>
+<h2 class="mb-3">Hackathon catalog</h2>
 
 <form th:action="@{/hackathons}" th:object="${filter}" method="get" class="card card-body mb-4">
     <div class="row g-2">
         <div class="col-md-4">
-            <label class="form-label small mb-0">Mot-clé</label>
-            <input type="text" th:field="*{keyword}" class="form-control" placeholder="Titre ou description">
+            <label class="form-label small mb-0">Keyword</label>
+            <input type="text" th:field="*{keyword}" class="form-control" placeholder="Title or description">
         </div>
         <div class="col-md-2">
-            <label class="form-label small mb-0">Ville</label>
+            <label class="form-label small mb-0">City</label>
             <input type="text" th:field="*{city}" class="form-control">
         </div>
         <div class="col-md-2">
             <label class="form-label small mb-0">Mode</label>
             <select th:field="*{mode}" class="form-select">
-                <option value="">Tous</option>
+                <option value="">All</option>
                 <option th:each="m : ${modes}" th:value="${m}" th:text="${m.label}"></option>
             </select>
         </div>
         <div class="col-md-2">
-            <label class="form-label small mb-0">Thème</label>
+            <label class="form-label small mb-0">Theme</label>
             <select th:field="*{themeId}" class="form-select">
-                <option value="">Tous</option>
+                <option value="">All</option>
                 <option th:each="t : ${themes}" th:value="${t.id}" th:text="${t.name}"></option>
             </select>
         </div>
         <div class="col-md-2">
-            <label class="form-label small mb-0">Statut</label>
+            <label class="form-label small mb-0">Status</label>
             <select th:field="*{status}" class="form-select">
-                <option value="">À venir et en cours</option>
+                <option value="">Upcoming and ongoing</option>
                 <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}"></option>
             </select>
         </div>
         <div class="col-md-3">
-            <label class="form-label small mb-0">Début à partir du</label>
+            <label class="form-label small mb-0">Start from</label>
             <input type="date" th:field="*{from}" class="form-control">
         </div>
         <div class="col-md-3">
-            <label class="form-label small mb-0">Début jusqu'au</label>
+            <label class="form-label small mb-0">Start until</label>
             <input type="date" th:field="*{to}" class="form-control">
         </div>
         <div class="col-md-3 d-flex align-items-end">
             <div class="form-check">
                 <input type="checkbox" th:field="*{onlyAvailable}" class="form-check-input">
-                <label class="form-check-label" th:for="${#ids.prev('onlyAvailable')}">Places disponibles</label>
+                <label class="form-check-label" th:for="${#ids.prev('onlyAvailable')}">Spots available</label>
             </div>
         </div>
         <div class="col-md-3 d-flex align-items-end gap-2">
-            <button class="btn btn-primary">Filtrer</button>
-            <a th:href="@{/hackathons}" class="btn btn-outline-secondary">Réinitialiser</a>
+            <button class="btn btn-primary">Filter</button>
+            <a th:href="@{/hackathons}" class="btn btn-outline-secondary">Reset</a>
         </div>
     </div>
 </form>
 
-<p class="text-muted"><span th:text="${page.totalElements}">0</span> résultat(s)</p>
-<p class="alert alert-info" th:if="${page.isEmpty()}">Aucun hackathon ne correspond à votre recherche.</p>
+<p class="text-muted"><span th:text="${page.totalElements}">0</span> result(s)</p>
+<p class="alert alert-info" th:if="${page.isEmpty()}">No hackathon matches your search.</p>
 
 <div class="row g-3 mb-4">
     <div class="col-md-4" th:each="h : ${page.content}">
@@ -92,5 +95,6 @@
     </ul>
 </nav>
 
+</main>
 </body>
 </html>

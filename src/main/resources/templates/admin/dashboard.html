@@ -1,34 +1,34 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
 <div class="container mt-4">
-    <h2 class="mb-3">Tableau de bord</h2>
+    <h2 class="mb-3">Dashboard</h2>
 
     <div class="d-flex flex-wrap gap-2 mb-4">
-        <a class="btn btn-outline-primary" th:href="@{/admin/users}">Utilisateurs</a>
-        <a class="btn btn-outline-primary" th:href="@{/admin/hackathons}">Hackathons à valider</a>
-        <a class="btn btn-outline-primary" th:href="@{/admin/themes}">Thèmes</a>
-        <a class="btn btn-outline-primary" th:href="@{/admin/skills}">Compétences</a>
+        <a class="btn btn-outline-primary" th:href="@{/admin/users}">Users</a>
+        <a class="btn btn-outline-primary" th:href="@{/admin/hackathons}">Hackathons to review</a>
+        <a class="btn btn-outline-primary" th:href="@{/admin/themes}">Themes</a>
+        <a class="btn btn-outline-primary" th:href="@{/admin/skills}">Skills</a>
     </div>
 
     <div class="row g-4">
         <div class="col-md-6 col-lg-3">
-            <h6 class="text-center">Utilisateurs par rôle</h6>
+            <h6 class="text-center">Users by role</h6>
             <canvas id="roles"></canvas>
         </div>
         <div class="col-md-6 col-lg-3">
-            <h6 class="text-center">Hackathons par statut</h6>
+            <h6 class="text-center">Hackathons by status</h6>
             <canvas id="status"></canvas>
         </div>
         <div class="col-md-6 col-lg-3">
-            <h6 class="text-center">Hackathons par thème</h6>
+            <h6 class="text-center">Hackathons by theme</h6>
             <canvas id="themes"></canvas>
         </div>
         <div class="col-md-6 col-lg-3">
-            <h6 class="text-center">Inscriptions par statut</h6>
+            <h6 class="text-center">Registrations by status</h6>
             <canvas id="regs"></canvas>
         </div>
     </div>
@@ -53,10 +53,10 @@
         }
     });
 
-    make('roles',  'doughnut', 'Utilisateurs par rôle',   roles);
-    make('status', 'bar',      'Hackathons par statut',   status);
-    make('themes', 'bar',      'Hackathons par thème',    themes);
-    make('regs',   'doughnut', 'Inscriptions par statut', regs);
+    make('roles',  'doughnut', 'Users by role',   roles);
+    make('status', 'bar',      'Hackathons by status',   status);
+    make('themes', 'bar',      'Hackathons by theme',    themes);
+    make('regs',   'doughnut', 'Registrations by status', regs);
     /*]]>*/
 </script>
 </body>
