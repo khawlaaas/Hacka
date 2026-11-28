@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Page introuvable')}"></head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Page not found')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div class="container mt-5 text-center">
     <h1 class="display-4">404</h1>
-    <p class="lead">La page demandée est introuvable.</p>
-    <a class="btn btn-primary" th:href="@{/}">Retour à l'accueil</a>
+    <p class="lead">The requested page could not be found.</p>
+    <a class="btn btn-primary" th:href="@{/}">Back to home</a>
 </div>
 </body>
 </html>

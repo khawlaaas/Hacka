@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
 <div th:fragment="flash">
     <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
@@ -8,15 +8,15 @@
 
 <div th:fragment="actions(h, registered, favorite)" class="d-flex gap-2">
     <form th:unless="${registered}" th:action="@{/hackathons/{id}/register(id=${h.id})}" method="post">
-        <button class="btn btn-primary">S'inscrire</button>
+        <button class="btn btn-primary">Register</button>
     </form>
     <form th:if="${registered}" th:action="@{/hackathons/{id}/unregister(id=${h.id})}" method="post">
-        <button class="btn btn-outline-danger">Annuler mon inscription</button>
+        <button class="btn btn-outline-danger">Cancel my registration</button>
     </form>
     <a th:if="${registered}" class="btn btn-outline-primary"
-       th:href="@{/hackathons/{id}/teams(id=${h.id})}">Équipes</a>
+       th:href="@{/hackathons/{id}/teams(id=${h.id})}">Teams</a>
     <form th:action="@{/hackathons/{id}/favorite(id=${h.id})}" method="post">
-        <button class="btn btn-outline-warning" th:text="${favorite} ? '★ Retirer des favoris' : '☆ Ajouter aux favoris'"></button>
+        <button class="btn btn-outline-warning" th:text="${favorite} ? 'Remove from favorites' : 'Add to favorites'"></button>
     </form>
 </div>
 </body>

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Erreur')}"></head>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div class="container mt-5 text-center">
     <h1 class="display-4">500</h1>
-    <p class="lead" th:text="${message != null} ? ${message} : 'Une erreur inattendue est survenue.'">Erreur</p>
-    <a class="btn btn-primary" th:href="@{/}">Retour à l'accueil</a>
+    <p class="lead" th:text="${message != null} ? ${message} : 'An unexpected error occurred.'">Error</p>
+    <a class="btn btn-primary" th:href="@{/}">Back to home</a>
 </div>
 </body>
 </html>
